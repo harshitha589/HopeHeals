@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Emergency - LifeCare Hospital</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <header class="header" id="header">
+        <div class="container">
+            <div class="header-content">
+                <div class="logo">
+                    <h1>LifeCare Hospital</h1>
+                </div>
+                <nav class="nav-menu" id="navMenu">
+                    <a href="index.html">Home</a>
+                    <a href="about.html">About</a>
+                    <a href="departments.html">Departments</a>
+                    <a href="doctors.html">Doctors</a>
+                    <a href="appointment.html">Appointment</a>
+                    <a href="patient-portal.html">Patient Login</a>
+                    <a href="hospital-admin.html">Hospital Login</a>
+                    <a href="emergency.html" class="active">Emergency</a>
+                </nav>
+                <div class="header-actions">
+                    <button class="language-btn" id="languageBtn">EN</button>
+                    <button class="menu-toggle" id="menuToggle">☰</button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <section class="emergency-banner">
+        <div class="container">
+            <h1 class="emergency-title">🚨 EMERGENCY</h1>
+            <p class="emergency-subtitle">We're Here 24/7 for Medical Emergencies</p>
+            <div class="emergency-actions">
+                <a href="tel:+911234567890" class="btn btn-emergency">📞 CALL NOW: +91 123 456 7890</a>
+                <button onclick="requestAmbulance()" class="btn btn-ambulance">🚑 Request Ambulance</button>
+            </div>
+        </div>
+    </section>
+
+    <section class="emergency-services">
+        <div class="container">
+            <h2 class="section-title">Emergency Services Available</h2>
+            <div class="emergency-grid">
+                <div class="emergency-card">
+                    <div class="emergency-icon">🚨</div>
+                    <h3>Trauma Center</h3>
+                    <p>Advanced trauma care for critical injuries with immediate response team.</p>
+                </div>
+                <div class="emergency-card">
+                    <div class="emergency-icon">⚡</div>
+                    <h3>Cardiac Emergency</h3>
+                    <p>24/7 cardiac care with dedicated cardiologists and advanced equipment.</p>
+                </div>
+                <div class="emergency-card">
+                    <div class="emergency-icon">🧠</div>
+                    <h3>Neurological Emergency</h3>
+                    <p>Expert stroke and neurological emergency care with rapid response.</p>
+                </div>
+                <div class="emergency-card">
+                    <div class="emergency-icon">👶</div>
+                    <h3>Pediatric Emergency</h3>
+                    <p>Specialized emergency care for children with pediatric specialists.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="location-section">
+        <div class="container">
+            <div class="location-content">
+                <div class="location-info">
+                    <h2 class="section-title">Hospital Location</h2>
+                    <h3>📍 Address</h3>
+                    <p>123 Medical Street, Health City<br>
+                    Building A, 2nd & 3rd Floor<br>
+                    Pin Code: 123456</p>
+                    
+                    <h3>🚗 Directions</h3>
+                    <p>Easy to reach from anywhere in the city. Well-connected by public transport.</p>
+                    
+                    <div class="emergency-instructions">
+                        <h4>Emergency Instructions</h4>
+                        <ol>
+                            <li>Call our emergency helpline immediately: +91 123 456 7890</li>
+                            <li>Provide your exact location and condition</li>
+                            <li>Our ambulance will reach you within 10-15 minutes</li>
+                            <li>Stay calm and follow the operator's instructions</li>
+                        </ol>
+                    </div>
+                </div>
+                
+                <div class="map-container">
+                    <h3>📍 Find Us on Map</h3>
+                    <div class="map-placeholder">
+                        <p>🌍 Interactive Map Coming Soon</p>
+                        <p style="font-size: 0.9rem; margin-top: 1rem;">Location: 123 Medical Street, Health City</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="ambulance-services">
+        <div class="container">
+            <h2 class="section-title">Ambulance Services</h2>
+            <div class="ambulance-grid">
+                <div class="ambulance-card">
+                    <div class="ambulance-icon">🚑</div>
+                    <h3>Basic Life Support</h3>
+                    <p>Standard ambulance with oxygen, defibrillator, and trained paramedic staff.</p>
+                    <p class="price">₹500 onwards</p>
+                </div>
+                <div class="ambulance-card">
+                    <div class="ambulance-icon">⚕️</div>
+                    <h3>Advanced Life Support</h3>
+                    <p>Fully equipped ambulance with doctor, ventilator, and advanced monitoring systems.</p>
+                    <p class="price">₹1500 onwards</p>
+                </div>
+                <div class="ambulance-card">
+                    <div class="ambulance-icon">🏥</div>
+                    <h3>ICU on Wheels</h3>
+                    <p>Mobile ICU with life support systems, specialized equipment, and expert medical team.</p>
+                    <p class="price">₹3000 onwards</p>
+                </div>
+            </div>
+            <div class="text-center" style="margin-top: 2rem;">
+                <button onclick="requestAmbulance()" class="btn btn-primary btn-large">Call Ambulance Now</button>
+            </div>
+        </div>
+    </section>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>LifeCare Hospital</h3>
+                    <p>Committed to providing exceptional healthcare services with compassion and dedication.</p>
+                    <div class="social-links">
+                        <a href="#" class="social-icon">📘</a>
+                        <a href="#" class="social-icon">📷</a>
+                        <a href="#" class="social-icon">🐦</a>
+                        <a href="#" class="social-icon">📧</a>
+                    </div>
+                </div>
+                <div class="footer-section">
+                    <h4>Quick Links</h4>
+                    <ul>
+                        <li><a href="about.html">About Us</a></li>
+                        <li><a href="departments.html">Departments</a></li>
+                        <li><a href="doctors.html">Our Doctors</a></li>
+                        <li><a href="appointment.html">Book Appointment</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Services</h4>
+                    <ul>
+                        <li><a href="packages.html">Health Packages</a></li>
+                        <li><a href="billing.html">Billing & Insurance</a></li>
+                        <li><a href="patient-portal.html">Patient Portal</a></li>
+                        <li><a href="emergency.html">Emergency</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Contact</h4>
+                    <p>📍 123 Medical Street, Health City</p>
+                    <p>📞 +91 123 456 7890</p>
+                    <p>📧 info@lifecarehospital.com</p>
+                    <p>🕒 Open 24/7</p>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2024 LifeCare Hospital. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <button class="scroll-top" id="scrollTop">↑</button>
+    <div class="chatbot-icon" id="chatbotIcon">💬</div>
+    <div class="chatbot-container" id="chatbotContainer">
+        <div class="chatbot-header">
+            <h3>Need Help?</h3>
+            <button class="close-chatbot" id="closeChatbot">✕</button>
+        </div>
+        <div class="chatbot-messages" id="chatbotMessages"></div>
+        <div class="chatbot-input">
+            <input type="text" id="chatInput" placeholder="Type your message...">
+            <button id="sendMessage">Send</button>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
+

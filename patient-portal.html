@@ -1,0 +1,443 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Patient Portal - LifeCare Hospital</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        .dashboard { display: none; }
+        .dashboard.active { display: block; }
+        .login-section.hidden { display: none; }
+        .welcome-header { background: linear-gradient(135deg, var(--primary-color), var(--secondary-color)); color: white; padding: 2rem 0; margin-bottom: 2rem; }
+        .welcome-header h1 { color: white; margin-bottom: 0.5rem; }
+        .portal-tabs { display: flex; gap: 1rem; margin-bottom: 2rem; border-bottom: 2px solid var(--gray); flex-wrap: wrap; }
+        .portal-tab { padding: 1rem 2rem; cursor: pointer; border-bottom: 3px solid transparent; white-space: nowrap; }
+        .portal-tab.active { color: var(--primary-color); border-bottom-color: var(--primary-color); }
+        .tab-content { display: none; }
+        .tab-content.active { display: block; }
+        .record-item { background: var(--white); padding: 1.5rem; border-radius: 10px; box-shadow: var(--shadow); margin-bottom: 1rem; }
+        .record-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 1rem; flex-wrap: wrap; }
+        .record-date { color: var(--dark-gray); font-size: 0.9rem; }
+        .record-status { padding: 0.3rem 0.8rem; border-radius: 20px; font-size: 0.85rem; font-weight: 600; }
+        .status-completed { background: #d4edda; color: #155724; }
+        .status-pending { background: #fff3cd; color: #856404; }
+        .bill-table { width: 100%; border-collapse: collapse; margin-top: 1rem; overflow-x: auto; }
+        .bill-table th, .bill-table td { padding: 1rem; text-align: left; border-bottom: 1px solid var(--gray); }
+        .bill-table th { background: var(--gray); font-weight: 600; }
+        .bill-total { display: flex; justify-content: space-between; padding: 1.5rem; background: var(--light-color); border-radius: 10px; margin-top: 1rem; font-weight: 600; font-size: 1.2rem; }
+        .download-btn { background: var(--primary-color); color: white; padding: 0.5rem 1.5rem; border-radius: 5px; border: none; cursor: pointer; text-decoration: none; display: inline-block; }
+        @media (max-width: 768px) {
+            .portal-tabs { flex-direction: column; }
+            .portal-tab { text-align: center; border-bottom: 2px solid transparent; }
+            .record-header { flex-direction: column; gap: 1rem; }
+        }
+    </style>
+</head>
+<body>
+    <header class="header" id="header">
+        <div class="container">
+            <div class="header-content">
+                <div class="logo">
+                    <h1>LifeCare Hospital</h1>
+                </div>
+                <nav class="nav-menu" id="navMenu">
+                    <a href="index.html">Home</a>
+                    <a href="about.html">About</a>
+                    <a href="departments.html">Departments</a>
+                    <a href="doctors.html">Doctors</a>
+                    <a href="appointment.html">Appointment</a>
+                    <a href="patient-portal.html" class="active">Patient Login</a>
+                    <a href="hospital-admin.html">Hospital Login</a>
+                    <a href="emergency.html">Emergency</a>
+                </nav>
+                <div class="header-actions">
+                    <button class="language-btn" id="languageBtn">EN</button>
+                    <button class="menu-toggle" id="menuToggle">☰</button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Login Section -->
+    <section class="login-section" id="loginSection">
+        <div class="page-header">
+            <div class="container">
+                <h1>Patient Portal</h1>
+                <p>Access your medical records and services</p>
+            </div>
+        </div>
+
+        <div class="container">
+            <div class="login-container">
+                <h2>Login to Patient Portal</h2>
+                <p class="login-subtitle">Please enter your credentials to access your account</p>
+                <p style="text-align: center; color: var(--dark-gray); font-size: 0.9rem; margin-bottom: 2rem;">
+                    <strong>Demo Login:</strong> Use any credentials to explore the portal
+                </p>
+                <form class="login-form" id="loginForm">
+                    <div class="form-group">
+                        <label for="loginId">Patient ID / Email *</label>
+                        <input type="text" id="loginId" placeholder="Enter your Patient ID or Email" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="loginPassword">Password *</label>
+                        <input type="password" id="loginPassword" placeholder="Enter your password" required>
+                    </div>
+                    <button type="submit" class="btn btn-primary btn-large">Login</button>
+                    <div class="login-links">
+                        <a href="#" class="forgot-password">Forgot Password?</a>
+                        <a href="appointment.html" class="register-link">New Patient? Register Here</a>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- Dashboard (shown after login) -->
+    <section class="dashboard" id="dashboard">
+        <div class="welcome-header">
+            <div class="container">
+                <h1>Welcome, <span id="patientName">Patient</span>! 👋</h1>
+                <p>View your medical records, reports, bills, and more</p>
+                <button class="logout-btn" onclick="logout()" style="margin-top: 1rem; background: white; color: var(--primary-color); padding: 0.5rem 1.5rem; border: none; border-radius: 20px; cursor: pointer;">Logout</button>
+            </div>
+        </div>
+
+        <div class="container">
+            <div class="portal-tabs">
+                <div class="portal-tab active" onclick="showTab('reports')">📄 Reports</div>
+                <div class="portal-tab" onclick="showTab('bills')">💰 Bills</div>
+                <div class="portal-tab" onclick="showTab('records')">📋 Records</div>
+                <div class="portal-tab" onclick="showTab('prescriptions')">💊 Prescriptions</div>
+                <div class="portal-tab" onclick="showTab('appointments')">📅 Appointments</div>
+            </div>
+
+            <!-- Reports Tab -->
+            <div id="reports" class="tab-content active">
+                <h2 class="section-title">Medical Reports</h2>
+                
+                <div class="record-item">
+                    <div class="record-header">
+                        <div>
+                            <h3>Blood Test Report</h3>
+                            <p class="record-date">📅 December 15, 2024 | Dr. Priya Sharma</p>
+                        </div>
+                        <span class="record-status status-completed">Completed</span>
+                    </div>
+                    <p><strong>Test Type:</strong> Complete Blood Count (CBC)</p>
+                    <p><strong>Results:</strong> All parameters within normal range</p>
+                    <p><strong>Notes:</strong> Hemoglobin: 14.2 g/dL, WBC Count: 7,200/μL</p>
+                    <a href="#" class="download-btn">📥 Download Report</a>
+                </div>
+
+                <div class="record-item">
+                    <div class="record-header">
+                        <div>
+                            <h3>ECG Report</h3>
+                            <p class="record-date">📅 December 10, 2024 | Dr. Arjun Patel</p>
+                        </div>
+                        <span class="record-status status-completed">Completed</span>
+                    </div>
+                    <p><strong>Test Type:</strong> Electrocardiogram</p>
+                    <p><strong>Results:</strong> Normal sinus rhythm, no abnormalities detected</p>
+                    <p><strong>Heart Rate:</strong> 72 bpm</p>
+                    <a href="#" class="download-btn">📥 Download Report</a>
+                </div>
+
+                <div class="record-item">
+                    <div class="record-header">
+                        <div>
+                            <h3>X-Ray Chest Report</h3>
+                            <p class="record-date">📅 November 28, 2024 | Dr. Mohan Kumar</p>
+                        </div>
+                        <span class="record-status status-completed">Completed</span>
+                    </div>
+                    <p><strong>Test Type:</strong> Chest X-Ray</p>
+                    <p><strong>Results:</strong> Lungs clear, heart size normal</p>
+                    <a href="#" class="download-btn">📥 Download Report</a>
+                </div>
+            </div>
+
+            <!-- Bills Tab -->
+            <div id="bills" class="tab-content">
+                <h2 class="section-title">Billing History</h2>
+
+                <div class="record-item">
+                    <div class="record-header">
+                        <div>
+                            <h3>Bill #BL-2024-0125</h3>
+                            <p class="record-date">📅 December 15, 2024</p>
+                        </div>
+                        <span class="record-status status-completed">Paid</span>
+                    </div>
+                    <div style="overflow-x: auto;">
+                        <table class="bill-table">
+                            <thead>
+                                <tr>
+                                    <th>Description</th>
+                                    <th>Quantity</th>
+                                    <th>Amount</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>Consultation - Dr. Priya Sharma</td>
+                                    <td>1</td>
+                                    <td>₹500</td>
+                                </tr>
+                                <tr>
+                                    <td>Complete Blood Count</td>
+                                    <td>1</td>
+                                    <td>₹800</td>
+                                </tr>
+                                <tr>
+                                    <td>Urine Analysis</td>
+                                    <td>1</td>
+                                    <td>₹300</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                    <div class="bill-total">
+                        <span>Total Amount:</span>
+                        <span>₹1,600</span>
+                    </div>
+                    <a href="#" class="download-btn">📥 Download Invoice</a>
+                </div>
+
+                <div class="record-item">
+                    <div class="record-header">
+                        <div>
+                            <h3>Bill #BL-2024-0108</h3>
+                            <p class="record-date">📅 December 10, 2024</p>
+                        </div>
+                        <span class="record-status status-pending">Pending</span>
+                    </div>
+                    <div style="overflow-x: auto;">
+                        <table class="bill-table">
+                            <thead>
+                                <tr>
+                                    <th>Description</th>
+                                    <th>Quantity</th>
+                                    <th>Amount</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>ECG Test</td>
+                                    <td>1</td>
+                                    <td>₹1,200</td>
+                                </tr>
+                                <tr>
+                                    <td>Cardiologist Consultation</td>
+                                    <td>1</td>
+                                    <td>₹800</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                    <div class="bill-total">
+                        <span>Total Amount:</span>
+                        <span>₹2,000</span>
+                    </div>
+                    <a href="billing.html" class="download-btn">💳 Pay Now</a>
+                </div>
+            </div>
+
+            <!-- Medical Records Tab -->
+            <div id="records" class="tab-content">
+                <h2 class="section-title">Medical Records</h2>
+
+                <div class="record-item">
+                    <div class="record-header">
+                        <div>
+                            <h3>Treatment History</h3>
+                            <p class="record-date">📅 Last Updated: December 15, 2024</p>
+                        </div>
+                    </div>
+                    <p><strong>Diagnosis:</strong> Routine Health Checkup</p>
+                    <p><strong>Treatment:</strong> Preventive care, no active treatment required</p>
+                    <p><strong>Doctor:</strong> Dr. Priya Sharma - General Physician</p>
+                    <p><strong>Next Follow-up:</strong> March 15, 2025</p>
+                </div>
+
+                <div class="record-item">
+                    <div class="record-header">
+                        <div>
+                            <h3>Surgical History</h3>
+                            <p class="record-date">📅 Date: October 5, 2023</p>
+                        </div>
+                    </div>
+                    <p><strong>Procedure:</strong> Laparoscopic Appendectomy</p>
+                    <p><strong>Surgeon:</strong> Dr. Rajesh Singh</p>
+                    <p><strong>Status:</strong> ✅ Recovered successfully</p>
+                    <p><strong>Notes:</strong> Patient recovered well, no complications</p>
+                </div>
+
+                <div class="record-item">
+                    <div class="record-header">
+                        <div>
+                            <h3>Allergies & Medications</h3>
+                            <p class="record-date">📅 Last Updated: December 15, 2024</p>
+                        </div>
+                    </div>
+                    <p><strong>Known Allergies:</strong> None</p>
+                    <p><strong>Current Medications:</strong> Multivitamin tablets (daily)</p>
+                    <p><strong>Chronic Conditions:</strong> None</p>
+                </div>
+            </div>
+
+            <!-- Prescriptions Tab -->
+            <div id="prescriptions" class="tab-content">
+                <h2 class="section-title">Prescriptions</h2>
+
+                <div class="record-item">
+                    <div class="record-header">
+                        <div>
+                            <h3>Prescription #PR-2024-0125</h3>
+                            <p class="record-date">📅 December 15, 2024 | Dr. Priya Sharma</p>
+                        </div>
+                    </div>
+                    <p><strong>Diagnosis:</strong> Routine Health Checkup</p>
+                    <p><strong>Medications:</strong></p>
+                    <ul style="list-style: disc; padding-left: 2rem; margin: 1rem 0;">
+                        <li>Multivitamin tablets - 1 tablet daily after meals</li>
+                        <li>Calcium supplement - 1 tablet daily at bedtime</li>
+                    </ul>
+                    <p><strong>Duration:</strong> 30 days</p>
+                    <a href="#" class="download-btn">📥 Download Prescription</a>
+                </div>
+
+                <div class="record-item">
+                    <div class="record-header">
+                        <div>
+                            <h3>Prescription #PR-2024-0108</h3>
+                            <p class="record-date">📅 December 10, 2024 | Dr. Arjun Patel</p>
+                        </div>
+                    </div>
+                    <p><strong>Diagnosis:</strong> Cardiac Evaluation</p>
+                    <p><strong>Medications:</strong></p>
+                    <ul style="list-style: disc; padding-left: 2rem; margin: 1rem 0;">
+                        <li>Aspirin 75mg - 1 tablet daily</li>
+                        <li>Atorvastatin 10mg - 1 tablet at bedtime</li>
+                    </ul>
+                    <p><strong>Duration:</strong> 3 months</p>
+                    <a href="#" class="download-btn">📥 Download Prescription</a>
+                </div>
+            </div>
+
+            <!-- Appointments Tab -->
+            <div id="appointments" class="tab-content">
+                <h2 class="section-title">Appointments</h2>
+
+                <div class="record-item">
+                    <div class="record-header">
+                        <div>
+                            <h3>Upcoming Appointment</h3>
+                            <p class="record-date">📅 March 15, 2025 at 10:00 AM</p>
+                        </div>
+                        <span class="record-status status-pending">Scheduled</span>
+                    </div>
+                    <p><strong>Doctor:</strong> Dr. Priya Sharma</p>
+                    <p><strong>Department:</strong> General Physician</p>
+                    <p><strong>Reason:</strong> Routine Follow-up</p>
+                    <button class="btn btn-primary" style="margin-top: 1rem;" onclick="alert('You will be reminded 1 day before your appointment!')">Set Reminder</button>
+                </div>
+
+                <div class="record-item">
+                    <div class="record-header">
+                        <div>
+                            <h3>Past Appointment</h3>
+                            <p class="record-date">📅 December 15, 2024 at 02:30 PM</p>
+                        </div>
+                        <span class="record-status status-completed">Completed</span>
+                    </div>
+                    <p><strong>Doctor:</strong> Dr. Priya Sharma</p>
+                    <p><strong>Department:</strong> General Physician</p>
+                    <p><strong>Consultation Summary:</strong> General health checkup performed, patient is healthy</p>
+                </div>
+
+                <div class="record-item">
+                    <div class="record-header">
+                        <div>
+                            <h3>Past Appointment</h3>
+                            <p class="record-date">📅 December 10, 2024 at 11:00 AM</p>
+                        </div>
+                        <span class="record-status status-completed">Completed</span>
+                    </div>
+                    <p><strong>Doctor:</strong> Dr. Arjun Patel</p>
+                    <p><strong>Department:</strong> Cardiology</p>
+                    <p><strong>Consultation Summary:</strong> ECG performed, heart health normal</p>
+                </div>
+
+                <div style="text-align: center; margin-top: 2rem;">
+                    <a href="appointment.html" class="btn btn-primary btn-large">Book New Appointment</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>LifeCare Hospital</h3>
+                    <p>Committed to providing exceptional healthcare services with compassion and dedication.</p>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <button class="scroll-top" id="scrollTop">↑</button>
+
+    <script>
+        // Login functionality
+        document.getElementById('loginForm').addEventListener('submit', (e) => {
+            e.preventDefault();
+            const loginId = document.getElementById('loginId').value;
+            
+            // Hide login, show dashboard
+            document.getElementById('loginSection').classList.add('hidden');
+            document.getElementById('dashboard').classList.add('active');
+            document.getElementById('patientName').textContent = loginId || 'Patient';
+            
+            // Scroll to top
+            window.scrollTo({top: 0, behavior: 'smooth'});
+        });
+
+        function logout() {
+            document.getElementById('loginSection').classList.remove('hidden');
+            document.getElementById('dashboard').classList.remove('active');
+            document.getElementById('loginForm').reset();
+            window.scrollTo({top: 0, behavior: 'smooth'});
+        }
+
+        function showTab(tabName) {
+            // Hide all tabs
+            document.querySelectorAll('.tab-content').forEach(tab => {
+                tab.classList.remove('active');
+            });
+            document.querySelectorAll('.portal-tab').forEach(tab => {
+                tab.classList.remove('active');
+            });
+
+            // Show selected tab
+            document.getElementById(tabName).classList.add('active');
+            event.target.classList.add('active');
+        }
+
+        // Download buttons
+        document.querySelectorAll('.download-btn').forEach(btn => {
+            btn.addEventListener('click', (e) => {
+                e.preventDefault();
+                alert('In a real application, this would download your document. For demo purposes, the download feature is simulated.');
+            });
+        });
+    </script>
+
+    <script src="script.js"></script>
+</body>
+</html>
+

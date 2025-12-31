@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Our Doctors - LifeCare Hospital</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <header class="header" id="header">
+        <div class="container">
+            <div class="header-content">
+                <div class="logo">
+                    <h1>LifeCare Hospital</h1>
+                </div>
+                <nav class="nav-menu" id="navMenu">
+                    <a href="index.html">Home</a>
+                    <a href="about.html">About</a>
+                    <a href="departments.html">Departments</a>
+                    <a href="doctors.html" class="active">Doctors</a>
+                    <a href="appointment.html">Appointment</a>
+                    <a href="patient-portal.html">Patient Login</a>
+                    <a href="hospital-admin.html">Hospital Login</a>
+                    <a href="emergency.html">Emergency</a>
+                </nav>
+                <div class="header-actions">
+                    <button class="language-btn" id="languageBtn">EN</button>
+                    <button class="menu-toggle" id="menuToggle">☰</button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <section class="page-header">
+        <div class="container">
+            <h1>Our Expert Doctors</h1>
+            <p>Meet Our Experienced Medical Professionals</p>
+        </div>
+    </section>
+
+    <section class="doctors-filter">
+        <div class="container">
+            <div class="filter-section">
+                <input type="text" id="searchDoctor" placeholder="Search by name or department..." class="search-input">
+                <select id="filterDepartment" class="filter-select">
+                    <option value="">All Departments</option>
+                    <option value="cardiology">Cardiology</option>
+                    <option value="pediatrics">Pediatrics</option>
+                    <option value="orthopedics">Orthopedics</option>
+                    <option value="ophthalmology">Ophthalmology</option>
+                    <option value="neurology">Neurology</option>
+                    <option value="pulmonology">Pulmonology</option>
+                    <option value="ent">ENT</option>
+                    <option value="oncology">Oncology</option>
+                    <option value="medicine">Internal Medicine</option>
+                </select>
+            </div>
+        </div>
+    </section>
+
+    <section class="doctors-section">
+        <div class="container">
+            <div class="doctors-grid" id="doctorsGrid">
+                <div class="doctor-card" data-dept="cardiology">
+                    <div class="doctor-image">👨‍⚕️</div>
+                    <h3>Dr. Arjun Patel</h3>
+                    <p class="doctor-specialization">Cardiologist</p>
+                    <p class="doctor-experience">MBBS, MD, DM Cardiology | 20+ years</p>
+                    <div class="doctor-availability available">
+                        <span class="status-dot"></span>
+                        Available
+                    </div>
+                    <a href="appointment.html" class="btn btn-primary">Book Appointment</a>
+                </div>
+
+                <div class="doctor-card" data-dept="cardiology">
+                    <div class="doctor-image">👩‍⚕️</div>
+                    <h3>Dr. Sneha Reddy</h3>
+                    <p class="doctor-specialization">Cardiologist</p>
+                    <p class="doctor-experience">MBBS, MD, FACC | 15+ years</p>
+                    <div class="doctor-availability available">
+                        <span class="status-dot"></span>
+                        Available
+                    </div>
+                    <a href="appointment.html" class="btn btn-primary">Book Appointment</a>
+                </div>
+
+                <div class="doctor-card" data-dept="pediatrics">
+                    <div class="doctor-image">👨‍⚕️</div>
+                    <h3>Dr. Mohan Kumar</h3>
+                    <p class="doctor-specialization">Pediatrician</p>
+                    <p class="doctor-experience">MBBS, MD Pediatrics | 25+ years</p>
+                    <div class="doctor-availability available">
+                        <span class="status-dot"></span>
+                        Available
+                    </div>
+                    <a href="appointment.html" class="btn btn-primary">Book Appointment</a>
+                </div>
+
+                <div class="doctor-card" data-dept="pediatrics">
+                    <div class="doctor-image">👩‍⚕️</div>
+                    <h3>Dr. Anjali Sharma</h3>
+                    <p class="doctor-specialization">Pediatrician</p>
+                    <p class="doctor-experience">MBBS, MD, Neonatology | 12+ years</p>
+                    <div class="doctor-availability on-leave">
+                        <span class="status-dot"></span>
+                        On Leave
+                    </div>
+                    <a href="appointment.html" class="btn btn-primary">Book Appointment</a>
+                </div>
+
+                <div class="doctor-card" data-dept="orthopedics">
+                    <div class="doctor-image">👨‍⚕️</div>
+                    <h3>Dr. Rajesh Singh</h3>
+                    <p class="doctor-specialization">Orthopedic Surgeon</p>
+                    <p class="doctor-experience">MBBS, MS Orthopedics | 18+ years</p>
+                    <div class="doctor-availability available">
+                        <span class="status-dot"></span>
+                        Available
+                    </div>
+                    <a href="appointment.html" class="btn btn-primary">Book Appointment</a>
+                </div>
+
+                <div class="doctor-card" data-dept="ophthalmology">
+                    <div class="doctor-image">👩‍⚕️</div>
+                    <h3>Dr. Priya Mehta</h3>
+                    <p class="doctor-specialization">Ophthalmologist</p>
+                    <p class="doctor-experience">MBBS, MS, Vitreoretinal Surgery | 14+ years</p>
+                    <div class="doctor-availability available">
+                        <span class="status-dot"></span>
+                        Available
+                    </div>
+                    <a href="appointment.html" class="btn btn-primary">Book Appointment</a>
+                </div>
+
+                <div class="doctor-card" data-dept="neurology">
+                    <div class="doctor-image">👨‍⚕️</div>
+                    <h3>Dr. Vikram Agarwal</h3>
+                    <p class="doctor-specialization">Neurologist</p>
+                    <p class="doctor-experience">MBBS, MD Neurology | 22+ years</p>
+                    <div class="doctor-availability available">
+                        <span class="status-dot"></span>
+                        Available
+                    </div>
+                    <a href="appointment.html" class="btn btn-primary">Book Appointment</a>
+                </div>
+
+                <div class="doctor-card" data-dept="pulmonology">
+                    <div class="doctor-image">👩‍⚕️</div>
+                    <h3>Dr. Kavita Verma</h3>
+                    <p class="doctor-specialization">Pulmonologist</p>
+                    <p class="doctor-experience">MBBS, MD Pulmonary Medicine | 16+ years</p>
+                    <div class="doctor-availability available">
+                        <span class="status-dot"></span>
+                        Available
+                    </div>
+                    <a href="appointment.html" class="btn btn-primary">Book Appointment</a>
+                </div>
+
+                <div class="doctor-card" data-dept="ent">
+                    <div class="doctor-image">👨‍⚕️</div>
+                    <h3>Dr. Amit Joshi</h3>
+                    <p class="doctor-specialization">ENT Specialist</p>
+                    <p class="doctor-experience">MBBS, MS ENT | 19+ years</p>
+                    <div class="doctor-availability on-leave">
+                        <span class="status-dot"></span>
+                        On Leave
+                    </div>
+                    <a href="appointment.html" class="btn btn-primary">Book Appointment</a>
+                </div>
+
+                <div class="doctor-card" data-dept="oncology">
+                    <div class="doctor-image">👩‍⚕️</div>
+                    <h3>Dr. Sunita Nair</h3>
+                    <p class="doctor-specialization">Oncologist</p>
+                    <p class="doctor-experience">MBBS, MD Oncology | 17+ years</p>
+                    <div class="doctor-availability available">
+                        <span class="status-dot"></span>
+                        Available
+                    </div>
+                    <a href="appointment.html" class="btn btn-primary">Book Appointment</a>
+                </div>
+
+                <div class="doctor-card" data-dept="medicine">
+                    <div class="doctor-image">👨‍⚕️</div>
+                    <h3>Dr. Ramesh Iyer</h3>
+                    <p class="doctor-specialization">General Physician</p>
+                    <p class="doctor-experience">MBBS, MD Internal Medicine | 30+ years</p>
+                    <div class="doctor-availability available">
+                        <span class="status-dot"></span>
+                        Available
+                    </div>
+                    <a href="appointment.html" class="btn btn-primary">Book Appointment</a>
+                </div>
+
+                <div class="doctor-card" data-dept="cardiology">
+                    <div class="doctor-image">👩‍⚕️</div>
+                    <h3>Dr. Meera Desai</h3>
+                    <p class="doctor-specialization">Cardiac Surgeon</p>
+                    <p class="doctor-experience">MBBS, MS, MCh | 13+ years</p>
+                    <div class="doctor-availability available">
+                        <span class="status-dot"></span>
+                        Available
+                    </div>
+                    <a href="appointment.html" class="btn btn-primary">Book Appointment</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>LifeCare Hospital</h3>
+                    <p>Committed to providing exceptional healthcare services with compassion and dedication.</p>
+                    <div class="social-links">
+                        <a href="#" class="social-icon">📘</a>
+                        <a href="#" class="social-icon">📷</a>
+                        <a href="#" class="social-icon">🐦</a>
+                        <a href="#" class="social-icon">📧</a>
+                    </div>
+                </div>
+                <div class="footer-section">
+                    <h4>Quick Links</h4>
+                    <ul>
+                        <li><a href="about.html">About Us</a></li>
+                        <li><a href="departments.html">Departments</a></li>
+                        <li><a href="doctors.html">Our Doctors</a></li>
+                        <li><a href="appointment.html">Book Appointment</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Services</h4>
+                    <ul>
+                        <li><a href="packages.html">Health Packages</a></li>
+                        <li><a href="billing.html">Billing & Insurance</a></li>
+                        <li><a href="patient-portal.html">Patient Portal</a></li>
+                        <li><a href="emergency.html">Emergency</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Contact</h4>
+                    <p>📍 123 Medical Street, Health City</p>
+                    <p>📞 +91 123 456 7890</p>
+                    <p>📧 info@lifecarehospital.com</p>
+                    <p>🕒 Open 24/7</p>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2024 LifeCare Hospital. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <button class="scroll-top" id="scrollTop">↑</button>
+    <div class="chatbot-icon" id="chatbotIcon">💬</div>
+    <div class="chatbot-container" id="chatbotContainer">
+        <div class="chatbot-header">
+            <h3>Need Help?</h3>
+            <button class="close-chatbot" id="closeChatbot">✕</button>
+        </div>
+        <div class="chatbot-messages" id="chatbotMessages"></div>
+        <div class="chatbot-input">
+            <input type="text" id="chatInput" placeholder="Type your message...">
+            <button id="sendMessage">Send</button>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
+

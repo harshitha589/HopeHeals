@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LifeCare Hospital - Home</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <header class="header" id="header">
+        <div class="container">
+            <div class="header-content">
+                <div class="logo">
+                    <h1>LifeCare Hospital</h1>
+                </div>
+                <nav class="nav-menu" id="navMenu">
+                    <a href="index.html" class="active">Home</a>
+                    <a href="about.html">About</a>
+                    <a href="departments.html">Departments</a>
+                    <a href="doctors.html">Doctors</a>
+                    <a href="appointment.html">Appointment</a>
+		    <a href="blog.html">Blog</a>
+                    <a href="patient-portal.html">Patient Login</a>
+                    <a href="hospital-admin.html">Hospital Login</a>
+                    <a href="emergency.html">Emergency</a>
+                </nav>
+                <div class="header-actions">
+                    <button class="language-btn" id="languageBtn">EN</button>
+                    <button class="menu-toggle" id="menuToggle">☰</button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <section class="hero-banner">
+        <div class="hero-content">
+            <h1 class="hero-title">Caring with Compassion and Excellence</h1>
+            <p class="hero-subtitle">Your health is our priority. We provide world-class medical care with a personal touch.</p>
+            <div class="hero-buttons">
+                <a href="appointment.html" class="btn btn-primary">Book Appointment</a>
+                <a href="emergency.html" class="btn btn-secondary">Emergency</a>
+            </div>
+        </div>
+    </section>
+
+    <section class="quick-access">
+        <div class="container">
+            <div class="access-grid">
+                <div class="access-card" style="background: linear-gradient(135deg, #667eea, #764ba2); color: white; border: none;">
+                    <div class="access-icon" style="font-size: 3.5rem;">👤</div>
+                    <h3 style="color: white;">Patient Login</h3>
+                    <p style="color: white; opacity: 0.9; margin: 1rem 0;">Access your reports, bills & records</p>
+                    <a href="patient-portal.html" class="btn" style="background: white; color: #667eea; margin-top: 1rem;">Login →</a>
+                </div>
+                
+                <div class="access-card" style="background: #FFA62B; color:white">
+                    <div class="access-icon" style="font-size: 3.5rem;" >📅</div>
+                    <h3 style="color: white;">Book Appointment</h3>
+                    <p style="color: white; opacity: 0.9; margin: 1rem 0;">Reserve your time with our experts</p>
+                    <a href="appointment.html" class="btn" style="background: white; color: #667eea; margin-top: 1rem;">Schedule Now →</a>
+                </div>
+                <div class="access-card" style="background: linear-gradient(135deg, #D90429, #EF233C);color: white; border: none;">
+                    <div class="access-icon" style="font-size: 3.5rem;">🏥</div>
+                    <h3 style="color: white;">Emergency</h3>
+		    <p style="color: white; opacity: 0.9; margin: 1rem 0;">Fast, Reliable, Lifesaving</p>
+                    <a href="emergency.html" class="btn" style="background: white; color: #667eea; margin-top: 1rem;">Call 108 →</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="slideshow-section">
+        <div class="container">
+            <h2 class="section-title">Our Facilities</h2>
+            <div class="slideshow-container" id="slideshow">
+                <div class="slide active">
+                    <div class="slide-image" style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);">
+                        <div class="slide-content">
+                            <h3>Advanced ICU</h3>
+                            <p>State-of-the-art intensive care units with 24/7 monitoring</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="slide">
+                    <div class="slide-image" style="background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);">
+                        <div class="slide-content">
+                            <h3>Emergency Department</h3>
+                            <p>Round-the-clock emergency care with expert medical professionals</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="slide">
+                    <div class="slide-image" style="background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);">
+                        <div class="slide-content">
+                            <h3>Modern Operation Theaters</h3>
+                            <p>Fully equipped surgical suites for all procedures</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="slide-nav">
+                <button class="prev" onclick="changeSlide(-1)">❮</button>
+                <button class="next" onclick="changeSlide(1)">❯</button>
+            </div>
+            <div class="slide-dots">
+                <span class="dot active" onclick="currentSlide(1)"></span>
+                <span class="dot" onclick="currentSlide(2)"></span>
+                <span class="dot" onclick="currentSlide(3)"></span>
+            </div>
+        </div>
+    </section>
+
+    <section class="featured-departments">
+        <div class="container">
+            <h2 class="section-title">Our Specializations</h2>
+            <div class="dept-grid">
+                <div class="dept-card">
+                    <div class="dept-icon">❤️</div>
+                    <h3>Cardiology</h3>
+                    <p>Expert heart care with latest technology</p>
+                </div>
+                <div class="dept-card">
+                    <div class="dept-icon">👶</div>
+                    <h3>Pediatrics</h3>
+                    <p>Compassionate care for children</p>
+                </div>
+                <div class="dept-card">
+                    <div class="dept-icon">🦴</div>
+                    <h3>Orthopedics</h3>
+                    <p>Advanced bone and joint treatment</p>
+                </div>
+                <div class="dept-card">
+                    <div class="dept-icon">👁️</div>
+                    <h3>Ophthalmology</h3>
+                    <p>Eye care and vision correction</p>
+                </div>
+            </div>
+            <div class="text-center">
+                <a href="departments.html" class="btn btn-primary">View All Departments</a>
+            </div>
+        </div>
+    </section>
+
+    <section class="services-24x7">
+        <div class="container">
+            <h2 class="section-title">24×7 Available Services</h2>
+            <div class="services-grid">
+                <div class="service-card">
+                    <div class="service-icon">🚨</div>
+                    <h3>Emergency</h3>
+                    <p>Round-the-clock emergency services</p>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon">⚡</div>
+                    <h3>ICU</h3>
+                    <p>Critical care monitoring</p>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon">💊</div>
+                    <h3>Pharmacy</h3>
+                    <p>24/7 medication availability</p>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon">🚑</div>
+                    <h3>Ambulance</h3>
+                    <p>Emergency transport service</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>LifeCare Hospital</h3>
+                    <p>Committed to providing exceptional healthcare services with compassion and dedication.</p>
+                    <div class="social-links">
+                        <a href="#" class="social-icon">📘</a>
+                        <a href="#" class="social-icon">📷</a>
+                        <a href="#" class="social-icon">🐦</a>
+                        <a href="#" class="social-icon">📧</a>
+                    </div>
+                </div>
+                <div class="footer-section">
+                    <h4>Quick Links</h4>
+                    <ul>
+                        <li><a href="about.html">About Us</a></li>
+                        <li><a href="departments.html">Departments</a></li>
+                        <li><a href="doctors.html">Our Doctors</a></li>
+                        <li><a href="appointment.html">Book Appointment</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Services</h4>
+                    <ul>
+                        <li><a href="packages.html">Health Packages</a></li>
+                        <li><a href="billing.html">Billing & Insurance</a></li>
+                        <li><a href="patient-portal.html">Patient Portal</a></li>
+                        <li><a href="hospital-admin.html">Hospital Login</a></li>
+                        <li><a href="blog.html">Health Blog</a></li>
+                        <li><a href="donation.html">Blood/Organ Donation</a></li>
+                        <li><a href="emergency.html">Emergency</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Contact</h4>
+                    <p>📍 123 Medical Street, Health City</p>
+                    <p>📞 +91 123 456 7890</p>
+                    <p>📧 info@lifecarehospital.com</p>
+                    <p>🕒 Open 24/7</p>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2024 LifeCare Hospital. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <button class="scroll-top" id="scrollTop">↑</button>
+    <div class="chatbot-icon" id="chatbotIcon">💬</div>
+    <div class="chatbot-container" id="chatbotContainer">
+        <div class="chatbot-header">
+            <h3>Need Help?</h3>
+            <button class="close-chatbot" id="closeChatbot">✕</button>
+        </div>
+        <div class="chatbot-messages" id="chatbotMessages"></div>
+        <div class="chatbot-input">
+            <input type="text" id="chatInput" placeholder="Type your message...">
+            <button id="sendMessage">Send</button>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

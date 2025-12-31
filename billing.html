@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Billing & Insurance - LifeCare Hospital</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <header class="header" id="header">
+        <div class="container">
+            <div class="header-content">
+                <div class="logo">
+                    <h1>LifeCare Hospital</h1>
+                </div>
+                <nav class="nav-menu" id="navMenu">
+                    <a href="index.html">Home</a>
+                    <a href="about.html">About</a>
+                    <a href="departments.html">Departments</a>
+                    <a href="doctors.html">Doctors</a>
+                    <a href="appointment.html">Appointment</a>
+                    <a href="emergency.html">Emergency</a>
+                </nav>
+                <div class="header-actions">
+                    <button class="language-btn" id="languageBtn">EN</button>
+                    <button class="menu-toggle" id="menuToggle">☰</button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <section class="page-header">
+        <div class="container">
+            <h1>Billing & Insurance</h1>
+            <p>Transparent Billing and Cashless Facilities</p>
+        </div>
+    </section>
+
+    <section class="billing-info">
+        <div class="container">
+            <div class="billing-grid">
+                <div class="info-card large">
+                    <h2>Cashless Facilities</h2>
+                    <p>LifeCare Hospital offers cashless facilities for all major insurance policies. Our dedicated insurance desk ensures smooth claim processing and minimal paperwork.</p>
+                    <div class="insurance-partners">
+                        <h3>Insurance Partners:</h3>
+                        <div class="partner-tags">
+                            <span class="tag">Apollo Munich</span>
+                            <span class="tag">HDFC Ergo</span>
+                            <span class="tag">ICICI Lombard</span>
+                            <span class="tag">Star Health</span>
+                            <span class="tag">Bajaj Allianz</span>
+                            <span class="tag">Religare</span>
+                            <span class="tag">New India</span>
+                            <span class="tag">United India</span>
+                            <span class="tag">Oriental</span>
+                            <span class="tag">National Insurance</span>
+                            <span class="tag">And 50+ More</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="info-card">
+                    <h3>📊 Billing Services</h3>
+                    <ul>
+                        <li>Transparent pricing</li>
+                        <li>Online bill payment</li>
+                        <li>Detailed invoice</li>
+                        <li>Payment plans available</li>
+                        <li>Digital receipts</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="payment-section">
+        <div class="container">
+            <h2 class="section-title">Payment Options</h2>
+            <div class="payment-grid">
+                <div class="payment-card">
+                    <div class="payment-icon">💳</div>
+                    <h3>Cash</h3>
+                    <p>Pay directly at the billing counter</p>
+                </div>
+                <div class="payment-card">
+                    <div class="payment-icon">💳</div>
+                    <h3>Cards</h3>
+                    <p>Debit, Credit, and EMIs available</p>
+                </div>
+                <div class="payment-card">
+                    <div class="payment-icon">📱</div>
+                    <h3>Digital Wallets</h3>
+                    <p>UPI, Paytm, PhonePe accepted</p>
+                </div>
+                <div class="payment-card">
+                    <div class="payment-icon">🏦</div>
+                    <h3>Net Banking</h3>
+                    <p>All major bank transfers accepted</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="billing-form-section">
+        <div class="container">
+            <h2 class="section-title">Sample Payment Interface</h2>
+            <div class="payment-form-container">
+                <div class="payment-form">
+                    <h3>Bill Payment Portal</h3>
+                    <form id="billingForm">
+                        <div class="form-group">
+                            <label for="billNumber">Bill Number</label>
+                            <input type="text" id="billNumber" placeholder="Enter your bill number">
+                        </div>
+                        <div class="form-group">
+                            <label for="billAmount">Amount</label>
+                            <input type="text" id="billAmount" placeholder="₹0.00" readonly>
+                        </div>
+                        <div class="form-group">
+                            <label for="paymentMethod">Payment Method</label>
+                            <select id="paymentMethod">
+                                <option value="">Select Payment Method</option>
+                                <option value="card">Credit/Debit Card</option>
+                                <option value="upi">UPI</option>
+                                <option value="wallet">Digital Wallet</option>
+                                <option value="netbanking">Net Banking</option>
+                            </select>
+                        </div>
+                        <button type="button" class="btn btn-primary" onclick="processPayment()">Proceed to Pay</button>
+                        <p class="demo-notice">* This is a demo interface only</p>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>LifeCare Hospital</h3>
+                    <p>Committed to providing exceptional healthcare services with compassion and dedication.</p>
+                    <div class="social-links">
+                        <a href="#" class="social-icon">📘</a>
+                        <a href="#" class="social-icon">📷</a>
+                        <a href="#" class="social-icon">🐦</a>
+                        <a href="#" class="social-icon">📧</a>
+                    </div>
+                </div>
+                <div class="footer-section">
+                    <h4>Quick Links</h4>
+                    <ul>
+                        <li><a href="about.html">About Us</a></li>
+                        <li><a href="departments.html">Departments</a></li>
+                        <li><a href="doctors.html">Our Doctors</a></li>
+                        <li><a href="appointment.html">Book Appointment</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Services</h4>
+                    <ul>
+                        <li><a href="packages.html">Health Packages</a></li>
+                        <li><a href="billing.html">Billing & Insurance</a></li>
+                        <li><a href="patient-portal.html">Patient Portal</a></li>
+                        <li><a href="emergency.html">Emergency</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Contact</h4>
+                    <p>📍 123 Medical Street, Health City</p>
+                    <p>📞 +91 123 456 7890</p>
+                    <p>📧 info@lifecarehospital.com</p>
+                    <p>🕒 Open 24/7</p>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2024 LifeCare Hospital. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <button class="scroll-top" id="scrollTop">↑</button>
+    <div class="chatbot-icon" id="chatbotIcon">💬</div>
+    <div class="chatbot-container" id="chatbotContainer">
+        <div class="chatbot-header">
+            <h3>Need Help?</h3>
+            <button class="close-chatbot" id="closeChatbot">✕</button>
+        </div>
+        <div class="chatbot-messages" id="chatbotMessages"></div>
+        <div class="chatbot-input">
+            <input type="text" id="chatInput" placeholder="Type your message...">
+            <button id="sendMessage">Send</button>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
